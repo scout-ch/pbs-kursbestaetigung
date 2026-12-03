@@ -6,16 +6,15 @@ import ch.pbs.benevole.renderer.core.NameValue;
 import ch.pbs.benevole.renderer.core.PdfDocument;
 import ch.pbs.benevole.renderer.core.PdfDocumentException;
 import ch.pbs.benevole.renderer.core.PdfText;
-import ch.pbs.benevole.renderer.core.PdfText.Alignement;
 import ch.pbs.benevole.renderer.core.PdfText.Style;
 import ch.pbs.benevole.renderer.core.TemplateEngine;
 import com.google.common.collect.Lists;
-import com.lowagie.text.Chunk;
-import com.lowagie.text.Document;
-import com.lowagie.text.DocumentException;
-import com.lowagie.text.Element;
-import com.lowagie.text.Paragraph;
-import com.lowagie.text.pdf.PdfWriter;
+import org.openpdf.text.Chunk;
+import org.openpdf.text.Document;
+import org.openpdf.text.DocumentException;
+import org.openpdf.text.Element;
+import org.openpdf.text.Paragraph;
+import org.openpdf.text.pdf.PdfWriter;
 
 import java.io.ByteArrayOutputStream;
 import java.util.List;
@@ -106,9 +105,9 @@ public class PdfDocumentImpl implements PdfDocument {
 	}
 
 	@Override
-	public void addSignatureLogo(final Alignement alignement) throws PdfDocumentException {
+	public void addSignatureLogo(final PdfText.Alignment alignment) throws PdfDocumentException {
 		try {
-			document.add(ElementFactory.createSignature(alignement));
+			document.add(ElementFactory.createSignature(alignment));
 		} catch (final Exception e) {
 			throw PdfDocumentException.create("Could not create logo.", e);
 		}

@@ -3,22 +3,21 @@ package ch.pbs.benevole.renderer.pdf;
 import ch.pbs.benevole.renderer.core.ListElement;
 import ch.pbs.benevole.renderer.core.NameValue;
 import ch.pbs.benevole.renderer.core.PdfText;
-import ch.pbs.benevole.renderer.core.PdfText.Alignement;
 import ch.pbs.benevole.renderer.core.PdfText.Style;
-import com.lowagie.text.BadElementException;
-import com.lowagie.text.Cell;
-import com.lowagie.text.Font;
-import com.lowagie.text.FontFactory;
-import com.lowagie.text.Image;
-import com.lowagie.text.List;
-import com.lowagie.text.ListItem;
-import com.lowagie.text.Paragraph;
-import com.lowagie.text.Phrase;
-import com.lowagie.text.Table;
-import com.lowagie.text.alignment.HorizontalAlignment;
-import com.lowagie.text.pdf.PdfImportedPage;
-import com.lowagie.text.pdf.PdfReader;
-import com.lowagie.text.pdf.PdfWriter;
+import org.openpdf.text.BadElementException;
+import org.openpdf.text.Cell;
+import org.openpdf.text.Font;
+import org.openpdf.text.FontFactory;
+import org.openpdf.text.Image;
+import org.openpdf.text.List;
+import org.openpdf.text.ListItem;
+import org.openpdf.text.Paragraph;
+import org.openpdf.text.Phrase;
+import org.openpdf.text.Table;
+import org.openpdf.text.alignment.HorizontalAlignment;
+import org.openpdf.text.pdf.PdfImportedPage;
+import org.openpdf.text.pdf.PdfReader;
+import org.openpdf.text.pdf.PdfWriter;
 
 import java.awt.*;
 import java.net.URL;
@@ -107,12 +106,12 @@ public class ElementFactory {
 		return image;
 	}
 
-	public static Image createSignature(final Alignement alignement) throws Exception {
+	public static Image createSignature(final PdfText.Alignment alignment) throws Exception {
 
 		final URL resource = ElementFactory.class.getClassLoader().getResource("pbsassets/signature.jpg");
 		Objects.requireNonNull(resource, "signature not found.");
 		final Image image = Image.getInstance(resource);
-		if (alignement == Alignement.left) {
+		if (alignment == PdfText.Alignment.left) {
 			image.setAlignment(Image.LEFT);
 		} else {
 			image.setAlignment(Image.RIGHT);
@@ -161,7 +160,7 @@ public class ElementFactory {
 			} else {
 				p.add(new Phrase(t.getValue(), createAbsatzFont()));
 			}
-			if (t.getAlignement() == Alignement.left) {
+			if (t.getAlignment() == PdfText.Alignment.left) {
 				p.setAlignment(Paragraph.ALIGN_LEFT);
 			} else {
 				p.setAlignment(Paragraph.ALIGN_RIGHT);
